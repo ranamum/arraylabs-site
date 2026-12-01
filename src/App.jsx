@@ -1,0 +1,146 @@
+import { useState } from "react";
+
+const EMAIL = "rana@arraylabs.ai";
+const YEAR = new Date().getFullYear();
+
+const moments = [
+  { tag: "Established SaaS", title: "AI is changing your market.", sub: "Compete with AI-native products.", body: "Your customers are comparing you with products built on AI from day one. I help you close that gap and turn AI into revenue.", items: ["Building new AI-powered products", "Packaging and pricing AI features", "Moving teams to fast, iterative cycles that ship AI products and drive adoption"], format: "AI product strategy", length: "8–12 weeks", short: "AI is changing the market" },
+  { tag: "Series A–D", title: "You just raised.", sub: "Build momentum after a fresh round of funding.", body: "In 8–12 weeks, I turn a fresh round into a product strategy your board believes in and a team that is already executing on it.", items: ["Product strategy and roadmap tied to the raise", "Product org design, from first hires to scaling teams", "OKRs the team owns and is already running"], format: "Post-raise sprint", length: "8–12 weeks", short: "We just raised" },
+  { tag: "Any stage", title: "Growth has stalled.", sub: "Find out why, then fix it.", body: "When growth stalls, the cause is usually strategy, not tactics. In 4–6 weeks, I find out why users stopped engaging and what is most likely to restart growth.", items: ["Funnel, cohort and competitor review", "A clear account of why engagement stalled", "Three bets to restart growth, with the evidence"], format: "Growth diagnostic", length: "4–6 weeks", short: "Growth has stalled" },
+];
+const steps = [
+  { when: "Weeks 1–3", name: "Diagnose", body: "We find out what is really holding the product back. Often the stalled metric, the stuck AI plan and the unclear roadmap are the same problem." },
+  { when: "Weeks 4–12", name: "Reset", body: "A product strategy, org plan and OKRs your team can run with. For AI, that includes which workflows to rebuild and how to charge for them." },
+  { when: "Ongoing", name: "Lead", body: "I stay on as your fractional CPO while the plan takes hold, and help you hire the full-time leader who takes it from there." },
+];
+const principles = [
+  { t: "Business and technology in the same conversation", b: "Most product problems sit between the P&L and the architecture. I work on both sides, so decisions about pricing, data and engineering get made together." },
+  { t: "Clarity before activity", b: "Teams under pressure tend to do more. I help them do less, on purpose, and do it faster." },
+  { t: "Strategic and hands-on", b: "I can present the vision to your board in the morning and work through a spec with your engineers in the afternoon." },
+  { t: "I tell you the truth", b: "You're not paying for agreement. If the plan has a hole in it, you'll hear about it early, along with what I'd do about it." },
+];
+const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
+const MAIL_BODY = "Where things stand:\n\n\nWhat I'd like help with:\n";
+
+function buildMailto(picked) {
+  const subject = picked === null ? "Booking a 20-minute call" : `20-minute call: ${moments[picked].short}`;
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(MAIL_BODY)}`;
+}
+
+function Section({ id, label, title, intro, children }) {
+  return (
+    <section id={id} className="border-t py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-6 md:grid-cols-12">
+          <p className="label md:col-span-3">{label}</p>
+          <div className="md:col-span-9">
+            <h2 className="text-4xl md:text-6xl leading-[1.05]">{title}</h2>
+            {intro && <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
+          </div>
+        </div>
+        <div className="mt-16">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  const [picked, setPicked] = useState(null);
+  const mailto = buildMailto(picked);
+  const ctaLabel = picked === null ? "Book a 20-minute call" : `Book a call: ${moments[picked].short.toLowerCase()}`;
+  return (
+    <main>
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <a href="#" className="font-mono text-sm font-medium">array<span className="text-primary">_</span>labs</a>
+        <a href="#contact" className="label hover:text-foreground">Contact →</a>
+      </header>
+      <section className="mx-auto max-w-6xl px-6 pb-24 pt-16 md:pt-28">
+        <p className="label animate-rise">Fractional product leadership</p>
+        <h1 className="animate-rise mt-6 max-w-5xl text-5xl leading-[1.02] md:text-8xl" style={{ animationDelay: "80ms" }}>
+          Product leadership for the moments that <em className="text-primary">decide what's next.</em>
+        </h1>
+        <p className="animate-rise mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
+          Every SaaS company hits a few points where the product decisions matter more than anything else on the roadmap. I step in as a senior product leader for exactly those moments: connecting the business and the technology, bringing clarity to chaos, and getting the team executing.
+        </p>
+        <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
+          <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
+          <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
+        </div>
+      </section>
+      <Section id="moments" label="Where I can help" title="Three moments. One kind of problem." intro="They look different from the inside, but each one comes down to the same question: is the product strategy strong enough for what the company is about to do?">
+        <div className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3">
+          {moments.map((m) => (
+            <article key={m.short} className="flex flex-col bg-card p-8 transition hover:bg-accent/40">
+              <p className="label mt-1">{m.tag}</p>
+              <h3 className="mt-8 text-3xl leading-tight">{m.title}</h3>
+              <p className="mt-2 font-medium">{m.sub}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{m.body}</p>
+              <ul className="mt-6 mb-8 space-y-2 text-sm">
+                {m.items.map((it) => <li key={it} className="flex gap-3"><span className="font-mono text-primary">→</span>{it}</li>)}
+              </ul>
+              <dl className="mt-auto grid grid-cols-2 gap-4 border-t pt-6">
+                <div><dt className="label">Format</dt><dd className="mt-1 text-sm">{m.format}</dd></div>
+                <div><dt className="label">Length</dt><dd className="mt-1 text-sm">{m.length}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </Section>
+      <Section label="How it works" title="Start where you are. Go as far as you need." intro="Most engagements follow the same path, and the growth diagnostic is a focused version of the first step. You can start at any step and stop at any step.">
+        <ol className="grid gap-10 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.name} className="border-t-2 border-foreground pt-6" style={{ borderTopColor: "#151515" }}>
+              <p className="label">{String(i + 1).padStart(2, "0")} · {s.when}</p>
+              <h3 className="mt-4 text-4xl">{s.name}</h3>
+              <p className="mt-4 text-muted-foreground leading-relaxed">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-16 max-w-3xl font-serif text-2xl italic leading-snug">
+          Every engagement has a clear end. The goal is a team that runs well without me, not a consultant you can't let go of.
+        </p>
+      </Section>
+      <Section label="How I work" title="What you can expect.">
+        <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
+          {principles.map((p) => (
+            <div key={p.t}><h3 className="text-2xl">{p.t}</h3><p className="mt-3 text-muted-foreground leading-relaxed">{p.b}</p></div>
+          ))}
+        </div>
+      </Section>
+      <Section label="About" title="Rana Mumtaz">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-4">
+            <p>I'm a product executive who builds and manages. I've led product through scaling, strategy resets and competitive pressure, and I'm most useful when the goals are at risk and the path forward isn't clear yet.</p>
+            <p className="text-muted-foreground">Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
+            <ul className="flex flex-wrap gap-2 pt-2">
+              {skills.map((s) => <li key={s} className="rounded-full border px-3 py-1 font-mono text-xs">{s}</li>)}
+            </ul>
+          </div>
+        </div>
+      </Section>
+      <section id="contact" className="bg-ink py-24 text-ink-foreground md:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="text-5xl md:text-7xl">Which moment are you in?</h2>
+          <p className="mt-6 max-w-2xl text-lg opacity-75">Pick one, then tell me where things stand in a few sentences. If I can help, we'll set up a 20-minute call. If I can't, I'll tell you who can.</p>
+          <div className="mt-12 flex flex-col gap-3 md:flex-row">
+            {moments.map((m, i) => (
+              <button key={m.short} type="button" onClick={() => setPicked(picked === i ? null : i)} aria-pressed={picked === i}
+                className={`rounded-md border px-5 py-4 text-left font-mono text-sm transition ${picked === i ? "border-primary bg-primary text-primary-foreground" : "border-ink-foreground/25 hover:border-ink-foreground"}`}>
+                {m.short}
+              </button>
+            ))}
+          </div>
+          <div className="mt-12 flex flex-wrap items-center gap-6">
+            <a href={mailto} className="rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">{ctaLabel}</a>
+            <a href={`mailto:${EMAIL}`} className="font-mono text-sm underline underline-offset-4 opacity-80 hover:opacity-100">{EMAIL}</a>
+          </div>
+        </div>
+      </section>
+      <footer className="bg-ink pb-10 text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs opacity-60">
+          <span>array_labs</span><span>© {YEAR} Array Labs</span>
+        </div>
+      </footer>
+    </main>
+  );
+}

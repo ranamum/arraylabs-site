@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { @apply m-0 bg-background text-foreground font-sans antialiased; }
+  * { border-color: theme(colors.border); }
+  h1, h2, h3 { @apply font-serif font-normal; }
+}
+
+@layer components {
+  .label { @apply font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground; }
+  #contact .label { color: inherit; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
+}
