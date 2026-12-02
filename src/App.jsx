@@ -22,6 +22,7 @@ const principles = [
 const logos = [
   { name: "Yahoo", src: "/logos/yahoo.svg", h: "h-6 md:h-7" },
   { name: "AOL", src: "/logos/aol.svg", h: "h-7 md:h-8" },
+  { name: "NYSE", src: "/logos/nyse.svg", h: "h-9 md:h-10" },
   { name: "GoDaddy", src: "/logos/godaddy.svg", h: "h-6 md:h-7" },
   { name: "Spin", src: "/logos/spin.png", h: "h-6 md:h-7" },
   { name: "Pendo", src: "/logos/pendo.svg", h: "h-6 md:h-7" },
