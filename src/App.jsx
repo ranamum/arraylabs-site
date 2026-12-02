@@ -19,6 +19,15 @@ const principles = [
   { t: "Strategic and hands-on", b: "I can present the vision to your board in the morning and work through a spec with your engineers in the afternoon." },
   { t: "I tell you the truth", b: "You're not paying for agreement. If the plan has a hole in it, you'll hear about it early, along with what I'd do about it." },
 ];
+const logos = [
+  { name: "Yahoo", src: "/logos/yahoo.svg", h: "h-6 md:h-7" },
+  { name: "AOL", src: "/logos/aol.svg", h: "h-7 md:h-8" },
+  { name: "GoDaddy", src: "/logos/godaddy.svg", h: "h-6 md:h-7" },
+  { name: "Spin", src: "/logos/spin.png", h: "h-6 md:h-7" },
+  { name: "Pendo", src: "/logos/pendo.svg", h: "h-6 md:h-7" },
+  { name: "Perforce", src: "/logos/perforce.svg", h: "h-6 md:h-7" },
+  { name: "Delphia", src: "/logos/delphia.svg", h: "h-7 md:h-8" },
+];
 const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
 const MAIL_BODY = "Where things stand:\n\n\nWhat I'd like help with:\n";
 
@@ -65,6 +74,16 @@ export default function App() {
         <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
           <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
           <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
+        </div>
+        <div className="animate-rise mt-20 border-t pt-10" style={{ animationDelay: "320ms" }}>
+          <p className="label">Product leadership at</p>
+          <ul className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-8 lg:flex-nowrap lg:justify-between lg:gap-x-6">
+            {logos.map((l) => (
+              <li key={l.name} className="flex items-center">
+                <img src={l.src} alt={l.name} className={`${l.h} w-auto opacity-60 grayscale brightness-0`} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <Section id="moments" label="Where I can help" title="Three moments. One kind of problem." intro="They look different from the inside, but each one comes down to the same question: is the product strategy strong enough for what the company is about to do?">
