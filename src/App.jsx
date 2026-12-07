@@ -15,7 +15,7 @@ const steps = [
 ];
 const principles = [
   { t: "Business, product and technology in the same conversation", b: "Most product problems sit between business goals and product features. I work on both sides, so every feature the team builds ties back to a goal the business needs to hit." },
-  { t: "Clarity before activity", b: "Teams under pressure tend to do more. I help them do less, on purpose, and do it faster." },
+  { t: "Clarity before activity", b: "Teams under pressure tend to take on more. I help them focus on fewer, higher-leverage things and ship those faster." },
   { t: "Strategic and hands-on", b: "I can present the vision to your board in the morning and build an MVP prototype with your team in the afternoon." },
   { t: "I tell you the truth", b: "You're not paying for agreement. If the plan has a hole in it, you'll hear about it early, along with what I'd do about it." },
 ];
