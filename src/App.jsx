@@ -11,7 +11,7 @@ const moments = [
 const steps = [
   { when: "Weeks 1–3", name: "Diagnose", body: "We find out what is really holding the product back. Often the stalled metric, the stuck AI plan and the unclear roadmap are the same problem." },
   { when: "Weeks 4–12", name: "Reset", body: "A product strategy, org plan and OKRs your team can run with. For AI, that includes which workflows to rebuild and how to charge for them." },
-  { when: "Ongoing", name: "Lead", body: "I stay on as your advisor while the plan takes hold, and help you hire the full-time leader who takes it from there." },
+  { when: "Ongoing", name: "Advise", body: "I stay on as your advisor while the plan takes hold, and help you hire the full-time leader who takes it from there." },
 ];
 const principles = [
   { t: "Business, product and technology in the same conversation", b: "Most product problems sit between business goals and product features. I work on both sides, so every feature the team builds ties back to a goal the business needs to hit." },
