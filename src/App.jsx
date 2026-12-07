@@ -17,7 +17,7 @@ const principles = [
   { t: "Business, product and technology in the same conversation", b: "Most product problems sit between business goals and product features. I work on both sides, so every feature the team builds ties back to a goal the business needs to hit." },
   { t: "Clarity before activity", b: "Teams under pressure tend to take on more. I help them focus on fewer, higher-leverage things and ship those faster." },
   { t: "Strategic and hands-on", b: "I can present the vision to your board in the morning and build an MVP prototype with your team in the afternoon." },
-  { t: "I tell you the truth", b: "If the plan has a hole in it, you'll hear about it early, along with what I'd do about it." },
+  { t: "Impact driven", b: "Every recommendation I make comes with the outcome it should drive and how we'll know if it worked." },
 ];
 const logos = [
   { name: "Yahoo", src: "/logos/yahoo.svg", h: "h-6 md:h-7" },
