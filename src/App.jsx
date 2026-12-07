@@ -70,7 +70,7 @@ export default function App() {
           Product leadership for the moments that <em className="text-primary">decide what's next.</em>
         </h1>
         <p className="animate-rise mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
-          Every SaaS company hits a few points where the product decisions matter more than anything else on the roadmap. I step in as a senior product leader for exactly those moments: connecting the business and the technology, bringing clarity to chaos, and getting the team executing.
+          A few product decisions shape everything that follows. I step in as a senior product leader when they're on the table. I set a clear vision and get the team executing towards it.
         </p>
         <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
           <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
