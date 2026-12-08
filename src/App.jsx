@@ -69,15 +69,22 @@ export default function App() {
         </nav>
       </header>
       <section className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-16">
-        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
+        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[1fr_auto] md:gap-16">
           <div>
             <p className="label animate-rise">Fractional product leadership</p>
             <h1 className="animate-rise mt-6 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
               Product leadership for the moments that <em className="text-primary">decide what's next.</em>
             </h1>
-            <p className="animate-rise mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
-              A few product decisions shape everything that follows. I step in as your senior product leader before those calls get made. I set a clear vision and get the team executing towards it.
-            </p>
+            <div className="animate-rise mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
+              <p>AI is changing how products are built. Companies are racing to win new AI-native users and to use AI to solve their existing customers' problems better.</p>
+              <p>While building has become easy, building the right product hasn't. Many companies have shipped AI features that users are not engaging with. When barriers to build are low, what sets you apart is effective product leadership.</p>
+              <p>That's where I come in. I review your goals, people, product and processes. Then I craft a clear strategy, drive alignment with stakeholders around it and kickstart execution. Once the work is moving, I stay on as an advisor and a coach so the execution goes smoothly and you are achieving your business goals.</p>
+              <p>I work with two kinds of companies at this moment:</p>
+              <ul className="list-disc space-y-2 pl-6">
+                <li>Established SaaS companies with customers and revenue whose growth has stalled. They are building AI-native products (0 to 1) and are struggling to drive adoption, engagement and grow revenue.</li>
+                <li>Startups that have raised a significant round and need a clear product strategy so they can scale.</li>
+              </ul>
+            </div>
             <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
               <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
               <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
@@ -141,8 +148,7 @@ export default function App() {
       <Section label="About" title="Rana Mumtaz">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-4">
-            <p>I am a fractional chief product officer who leads teams with a hands-on approach. I've led product through scaling, strategy resets and competitive pressure, and I'm most useful when the goals are at risk and the path forward isn't clear yet.</p>
-            <p className="text-muted-foreground">Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
+            <p>Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
             <ul className="flex flex-wrap gap-2 pt-2">
               {skills.map((s) => <li key={s} className="rounded-full border px-3 py-1 font-mono text-xs">{s}</li>)}
             </ul>
