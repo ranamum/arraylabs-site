@@ -18,7 +18,7 @@ export default function AboutPage() {
               {skills.map((s) => <li key={s} className="rounded-full border px-3 py-1 font-mono text-xs">{s}</li>)}
             </ul>
             <div className="flex flex-wrap gap-3 pt-4">
-              <a href="/#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
+              <a href="https://calendly.com/ranamum/30min" target="_blank" rel="noopener noreferrer" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Book a 30 min free discovery call</a>
               <a href="https://www.linkedin.com/in/ranamumtaz" target="_blank" rel="noopener noreferrer" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">LinkedIn ↗</a>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const EMAIL = "rana@arraylabs.ai";
+const CALENDLY = "https://calendly.com/ranamum/30min";
 const YEAR = new Date().getFullYear();
 
 const moments = [
@@ -32,11 +32,8 @@ const logos = [
   { name: "Delphia", src: "/logos/delphia.svg", h: "h-6 md:h-7" },
 ];
 export const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
-const MAIL_BODY = "Where things stand:\n\n\nWhat I'd like help with:\n";
-
-function buildMailto(picked) {
-  const subject = picked === null ? "Booking a 20-minute call" : `20-minute call: ${moments[picked].short}`;
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(MAIL_BODY)}`;
+function bookingUrl(picked) {
+  return picked === null ? CALENDLY : `${CALENDLY}?a1=${encodeURIComponent(moments[picked].short)}`;
 }
 
 function LogoGrid() {
@@ -121,8 +118,7 @@ export function Section({ id, label, title, intro, tight, children }) {
 
 export default function App() {
   const [picked, setPicked] = useState(null);
-  const mailto = buildMailto(picked);
-  const ctaLabel = picked === null ? "Book a 20-minute call" : `Book a call: ${moments[picked].short.toLowerCase()}`;
+  const booking = bookingUrl(picked);
   return (
     <main>
       <Header />
@@ -139,7 +135,7 @@ export default function App() {
               <p>I focus on serving three distinct types of clients: established companies facing AI-driven market disruption, well-funded startups aiming to scale efficiently, and growth-stalled businesses seeking new strategic levers to regain momentum.</p>
             </div>
             <div className="animate-rise order-3 mt-6 flex flex-wrap gap-3 md:order-4 md:mt-8" style={{ animationDelay: "240ms" }}>
-              <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
+              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Book a 30 min free discovery call</a>
               <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
             </div>
           </div>
@@ -194,7 +190,7 @@ export default function App() {
       <section id="contact" className="bg-ink py-24 text-ink-foreground md:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="text-5xl md:text-7xl">Which moment are you in?</h2>
-          <p className="mt-6 max-w-2xl text-lg opacity-75">Pick one, then tell me where things stand in a few sentences. If I can help, we'll set up a 20-minute call. If I can't, I'll tell you who can.</p>
+          <p className="mt-6 max-w-2xl text-lg opacity-75">Pick one, then book a free 30-minute discovery call and tell me where things stand. If I can't help, I'll tell you who can.</p>
           <div className="mt-12 flex flex-col gap-3 md:flex-row">
             {moments.map((m, i) => (
               <button key={m.short} type="button" onClick={() => setPicked(picked === i ? null : i)} aria-pressed={picked === i}
@@ -204,7 +200,7 @@ export default function App() {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <a href={mailto} className="rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">{ctaLabel}</a>
+            <a href={booking} target="_blank" rel="noopener noreferrer" className="rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">Book a 30 min free discovery call</a>
           </div>
         </div>
       </section>
