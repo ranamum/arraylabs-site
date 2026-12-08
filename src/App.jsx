@@ -68,17 +68,27 @@ export default function App() {
           <a href="#contact" className="label hover:text-foreground">Contact →</a>
         </nav>
       </header>
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-16 md:pt-28">
-        <p className="label animate-rise">Fractional product leadership</p>
-        <h1 className="animate-rise mt-6 max-w-5xl text-5xl leading-[1.02] md:text-8xl" style={{ animationDelay: "80ms" }}>
-          Product leadership for the moments that <em className="text-primary">decide what's next.</em>
-        </h1>
-        <p className="animate-rise mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
-          A few product decisions shape everything that follows. I step in as your senior product leader before those calls get made. I set a clear vision and get the team executing towards it.
-        </p>
-        <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
-          <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
-          <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
+      <section className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-16">
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
+          <div>
+            <p className="label animate-rise">Fractional product leadership</p>
+            <h1 className="animate-rise mt-6 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
+              Product leadership for the moments that <em className="text-primary">decide what's next.</em>
+            </h1>
+            <p className="animate-rise mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
+              A few product decisions shape everything that follows. I step in as your senior product leader before those calls get made. I set a clear vision and get the team executing towards it.
+            </p>
+            <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
+              <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
+              <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
+            </div>
+          </div>
+          <div className="animate-rise order-first shrink-0 md:order-last" style={{ animationDelay: "160ms" }}>
+            <div className="mx-auto aspect-[4/5] w-44 overflow-hidden rounded-2xl md:mx-0 md:w-60 lg:w-72">
+              <img src="/images/rana-headshot.jpg" alt="Portrait of Rana Mumtaz" width="750" height="1003"
+                className="h-full w-full object-cover object-top" />
+            </div>
+          </div>
         </div>
         <div className="animate-rise mt-20 border-t pt-10" style={{ animationDelay: "320ms" }}>
           <p className="label">Product leadership at</p>
@@ -130,9 +140,7 @@ export default function App() {
       </Section>
       <Section label="About" title="Rana Mumtaz">
         <div className="grid gap-12 md:grid-cols-12">
-          <img src="/images/rana-headshot.jpg" alt="Portrait of Rana Mumtaz" width="750" height="1003" loading="lazy"
-            className="w-48 rounded-md object-cover md:col-span-3 md:w-full" />
-          <div className="space-y-6 text-lg leading-relaxed md:col-span-7">
+          <div className="space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-4">
             <p>I am a fractional chief product officer who leads teams with a hands-on approach. I've led product through scaling, strategy resets and competitive pressure, and I'm most useful when the goals are at risk and the path forward isn't clear yet.</p>
             <p className="text-muted-foreground">Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
             <ul className="flex flex-wrap gap-2 pt-2">
