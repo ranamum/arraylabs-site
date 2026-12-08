@@ -4,19 +4,19 @@ const caseStudies = [
   {
     company: "GoDaddy",
     title: "Website Builder conversion and retention",
-    metrics: [["70%", "Higher conversion in 3 quarters"], ["2X", "Conversion vs. competitors"], ["~$20M", "Additional revenue"]],
+    metrics: [["70%", "Higher conversion in 3 quarters"], ["2X", "Conversion vs. competitors"], ["$20M", "Additional ARR"]],
     body: [
       "As a Growth Product Leader at GoDaddy, I improved conversion and retention for the GoCentral Website Builder, a product generating millions of dollars in revenue.",
-      "By bringing a user-first, data-driven, hypothesis-testing approach, I improved conversion rates by 70% in 3 quarters, 2X our competition. This yielded about $20M in additional revenue for the business.",
+      "By bringing a user-first, data-driven, hypothesis-testing approach, I improved conversion rates by 70% in 3 quarters, 2X our competition. This yielded $20M in additional ARR for the business.",
     ],
   },
   {
     company: "Spin Scooters",
     title: "Rides per scooter and unit economics",
-    metrics: [["Double-digit", "Growth in rides per scooter"], ["80%", "Net revenue growth"], ["~$30M", "ARR"]],
+    metrics: [["Double-digit", "Growth in rides per scooter"], ["80%", "Net revenue growth"], ["$30M", "Revenue"]],
     body: [
       "At Spin (the 3rd largest scooter rental company in the US), I improved rides per scooter by double digits. We got there by understanding customer pain points and building features that lowered friction in starting, paying for and ending a ride, and by making the post-ride experience painless.",
-      "We also expanded our reach by building a platform that let us acquire users on Google Maps and the Lyft app. My team improved unit economics by closing product gaps that were causing revenue leakage, which grew net revenue by 80% (about $30M ARR).",
+      "We also expanded our reach by building a platform that let us acquire users on Google Maps and the Lyft app. My team improved unit economics by closing product gaps that were causing revenue leakage, which grew net revenue by 80% ($30M in revenue).",
     ],
   },
 ];
