@@ -152,7 +152,6 @@ export default function App() {
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-6">
             <a href={mailto} className="rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">{ctaLabel}</a>
-            <a href={`mailto:${EMAIL}`} className="font-mono text-sm underline underline-offset-4 opacity-80 hover:opacity-100">{EMAIL}</a>
           </div>
         </div>
       </section>
