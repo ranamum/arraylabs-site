@@ -10,7 +10,8 @@ const moments = [
 ];
 const steps = [
   { when: "Weeks 1–3", name: "Diagnose", body: "We find out what is really holding the product back. Often the stalled metric, the stuck AI plan and the unclear roadmap are the same problem." },
-  { when: "Weeks 4–12", name: "Reset", body: "A product strategy, org plan and OKRs your team can run with. For AI, that includes which workflows to rebuild and how to charge for them." },
+  { when: "Weeks 4–6", name: "Strategize", body: "A product strategy, org plan and OKRs your team can run with. For AI, that includes which workflows to rebuild and how to charge for them." },
+  { when: "Weeks 7–12", name: "Implement", body: "I work with the team to turn the plan into shipped work, and set up the planning, reviews and OKR check-ins that keep it on track." },
   { when: "Ongoing", name: "Advise", body: "I stay on as your advisor while the plan takes hold, and help you hire the full-time leader who takes it from there." },
 ];
 const principles = [
@@ -110,7 +111,7 @@ export default function App() {
         </div>
       </Section>
       <Section label="How it works" title="Start where you are. Go as far as you need." intro="Most engagements follow the same path, and the growth diagnostic is a focused version of the first step. You can start at any step and stop at any step.">
-        <ol className="grid gap-10 md:grid-cols-3">
+        <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.name} className="border-t-2 border-foreground pt-6" style={{ borderTopColor: "#151515" }}>
               <p className="label">{String(i + 1).padStart(2, "0")} · {s.when}</p>
