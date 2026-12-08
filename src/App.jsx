@@ -31,6 +31,12 @@ const logos = [
   { name: "Tempo Software", src: "/logos/tempo.svg", h: "h-5 md:h-6" },
   { name: "Delphia", src: "/logos/delphia.svg", h: "h-6 md:h-7" },
 ];
+const stats = [
+  { value: "20+", label: "Years building products" },
+  { value: "100M+", label: "Users impacted" },
+  { value: "50+", label: "Product launches" },
+  { value: "$100M+", label: "Revenue impact" },
+];
 export const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
 function bookingUrl(picked) {
   return picked === null ? CALENDLY : `${CALENDLY}?a1=${encodeURIComponent(moments[picked].short)}`;
@@ -88,7 +94,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-ink pb-10 text-ink-foreground">
-      <div className="mx-auto flex max-w-6xl items-center justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs">
         <span className="text-ink-foreground"><Logo /></span>
         <span className="flex gap-6 opacity-60">
           <a href="https://www.linkedin.com/in/ranamumtaz" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
@@ -148,6 +154,17 @@ export default function App() {
         </div>
         <div className="animate-rise mt-10 border-t pt-6" style={{ animationDelay: "320ms" }}>
           <LogoGrid />
+        </div>
+        <div className="mt-10 border-t pt-6">
+          <p className="label text-center">Accomplishments</p>
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 text-center md:grid-cols-4">
+            {stats.map((s) => (
+              <li key={s.label}>
+                <p className="font-serif text-5xl leading-none md:text-6xl">{s.value}</p>
+                <p className="mt-3 text-sm text-muted-foreground">{s.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <Section id="moments" tight label="Where I can help" title="Three moments. One kind of problem." intro="They look different from the inside, but each one comes down to the same question: is the product strategy strong enough for what the company is about to do?">
