@@ -130,7 +130,7 @@ export default function App() {
       <Section label="About" title="Rana Mumtaz">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-4">
-            <p>I'm a product executive who builds and manages. I've led product through scaling, strategy resets and competitive pressure, and I'm most useful when the goals are at risk and the path forward isn't clear yet.</p>
+            <p>I am a fractional chief product officer who leads teams with a hands-on approach. I've led product through scaling, strategy resets and competitive pressure, and I'm most useful when the goals are at risk and the path forward isn't clear yet.</p>
             <p className="text-muted-foreground">Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
             <ul className="flex flex-wrap gap-2 pt-2">
               {skills.map((s) => <li key={s} className="rounded-full border px-3 py-1 font-mono text-xs">{s}</li>)}
