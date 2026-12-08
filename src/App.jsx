@@ -129,7 +129,9 @@ export default function App() {
       </Section>
       <Section label="About" title="Rana Mumtaz">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-4">
+          <img src="/images/rana.jpg" alt="Portrait of Rana Mumtaz" width="800" height="800" loading="lazy"
+            className="w-48 rounded-md object-cover md:col-span-3 md:w-full" />
+          <div className="space-y-6 text-lg leading-relaxed md:col-span-7">
             <p>I am a fractional chief product officer who leads teams with a hands-on approach. I've led product through scaling, strategy resets and competitive pressure, and I'm most useful when the goals are at risk and the path forward isn't clear yet.</p>
             <p className="text-muted-foreground">Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
             <ul className="flex flex-wrap gap-2 pt-2">
