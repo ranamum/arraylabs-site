@@ -119,9 +119,6 @@ export default function App() {
             </li>
           ))}
         </ol>
-        <p className="mt-16 max-w-3xl font-serif text-2xl italic leading-snug">
-          Every engagement has a clear end. The goal is a team that runs well without me, not a consultant you can't let go of.
-        </p>
       </Section>
       <Section label="How I work" title="What you can expect.">
         <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
