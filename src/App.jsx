@@ -21,12 +21,15 @@ const principles = [
   { t: "Impact driven", b: "Every recommendation I make comes with the outcome it should drive and how we'll know if it worked." },
 ];
 const logos = [
-  { name: "Yahoo", src: "/logos/yahoo.svg", h: "h-6 md:h-7" },
-  { name: "NYSE", src: "/logos/nyse.svg", h: "h-9 md:h-10" },
-  { name: "GoDaddy", src: "/logos/godaddy.svg", h: "h-6 md:h-7" },
-  { name: "Spin", src: "/logos/spin.png", h: "h-6 md:h-7" },
-  { name: "Pendo", src: "/logos/pendo.svg", h: "h-6 md:h-7" },
-  { name: "Delphia", src: "/logos/delphia.svg", h: "h-7 md:h-8" },
+  { name: "Yahoo", src: "/logos/yahoo.svg", h: "h-5 md:h-6" },
+  { name: "Ask.com", src: "/logos/ask.svg", h: "h-7 md:h-8" },
+  { name: "NYSE", src: "/logos/nyse.svg", h: "h-8 md:h-9" },
+  { name: "GoDaddy", src: "/logos/godaddy.svg", h: "h-5 md:h-6" },
+  { name: "Spin", src: "/logos/spin.png", h: "h-5 md:h-6" },
+  { name: "Pendo", src: "/logos/pendo.svg", h: "h-5 md:h-6" },
+  { name: "Perforce", src: "/logos/perforce.svg", h: "h-5 md:h-6" },
+  { name: "Tempo Software", src: "/logos/tempo.svg", h: "h-5 md:h-6" },
+  { name: "Delphia", src: "/logos/delphia.svg", h: "h-6 md:h-7" },
 ];
 export const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
 const MAIL_BODY = "Where things stand:\n\n\nWhat I'd like help with:\n";
@@ -39,10 +42,10 @@ function buildMailto(picked) {
 function LogoGrid() {
   return (
     <>
-      <p className="label">Product leadership at</p>
-      <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6">
+      <p className="label text-center">Product leadership at</p>
+      <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 lg:flex-nowrap lg:justify-between lg:gap-x-6">
         {logos.map((l) => (
-          <li key={l.name} className="flex h-10 items-center">
+          <li key={l.name} className="flex h-9 items-center">
             <img src={l.src} alt={l.name} className={`${l.h} w-auto max-w-full object-contain opacity-60 grayscale brightness-0`} loading="lazy" decoding="async" />
           </li>
         ))}
@@ -118,19 +121,16 @@ export default function App() {
               <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
               <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
             </div>
-            <div className="animate-rise order-5 mt-12 border-t pt-8 md:hidden" style={{ animationDelay: "320ms" }}>
-              <LogoGrid />
-            </div>
           </div>
           <div className="animate-rise order-first shrink-0 md:order-last" style={{ animationDelay: "160ms" }}>
             <div className="mx-auto aspect-[4/5] w-32 overflow-hidden rounded-2xl md:mx-0 md:w-60 lg:w-72">
               <img src="/images/rana-headshot.jpg" alt="Portrait of Rana Mumtaz" width="750" height="1003"
                 className="h-full w-full object-cover object-top" />
             </div>
-            <div className="mt-8 hidden w-60 md:block lg:w-72">
-              <LogoGrid />
-            </div>
           </div>
+        </div>
+        <div className="animate-rise mt-10 border-t pt-6" style={{ animationDelay: "320ms" }}>
+          <LogoGrid />
         </div>
       </section>
       <Section id="moments" tight label="Where I can help" title="Three moments. One kind of problem." intro="They look different from the inside, but each one comes down to the same question: is the product strategy strong enough for what the company is about to do?">
