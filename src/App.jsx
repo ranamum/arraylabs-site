@@ -79,6 +79,7 @@ export function Header() {
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
       <a href="/" aria-label="ArrayLabs.ai home" className="text-[#0f1b2d]"><Logo wordmarkClass="hidden sm:inline" /></a>
       <nav className="flex items-center gap-4 md:gap-6">
+        <a href="/" className="label hover:text-foreground">Home</a>
         <a href="/about/" className="label hover:text-foreground">About</a>
         <a href="https://ranamumtaz.substack.com/" target="_blank" rel="noopener noreferrer" className="label hover:text-foreground">Substack ↗</a>
         <a href="/#contact" className="label hover:text-foreground">Contact →</a>
@@ -144,7 +145,7 @@ export default function App() {
           </div>
           <div className="animate-rise order-first shrink-0 md:order-last" style={{ animationDelay: "160ms" }}>
             <div className="mx-auto aspect-[4/5] w-32 overflow-hidden rounded-2xl md:mx-0 md:w-60 lg:w-72">
-              <img src="/images/rana-headshot.jpg" alt="Portrait of Rana Mumtaz" width="750" height="1003"
+              <img src="/images/rana-portrait.jpg" alt="Portrait of Rana Mumtaz" width="750" height="1003"
                 className="h-full w-full object-cover object-top" />
             </div>
           </div>
