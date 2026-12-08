@@ -22,15 +22,13 @@ const principles = [
 ];
 const logos = [
   { name: "Yahoo", src: "/logos/yahoo.svg", h: "h-6 md:h-7" },
-  { name: "AOL", src: "/logos/aol.svg", h: "h-7 md:h-8" },
   { name: "NYSE", src: "/logos/nyse.svg", h: "h-9 md:h-10" },
   { name: "GoDaddy", src: "/logos/godaddy.svg", h: "h-6 md:h-7" },
   { name: "Spin", src: "/logos/spin.png", h: "h-6 md:h-7" },
   { name: "Pendo", src: "/logos/pendo.svg", h: "h-6 md:h-7" },
-  { name: "Perforce", src: "/logos/perforce.svg", h: "h-6 md:h-7" },
   { name: "Delphia", src: "/logos/delphia.svg", h: "h-7 md:h-8" },
 ];
-const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
+export const skills = ["Fractional CPO", "Product strategy", "AI product", "Org design", "OKRs", "Growth diagnostics"];
 const MAIL_BODY = "Where things stand:\n\n\nWhat I'd like help with:\n";
 
 function buildMailto(picked) {
@@ -38,9 +36,51 @@ function buildMailto(picked) {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(MAIL_BODY)}`;
 }
 
-function Section({ id, label, title, intro, children }) {
+function LogoGrid() {
   return (
-    <section id={id} className="border-t py-24 md:py-32">
+    <>
+      <p className="label">Product leadership at</p>
+      <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6">
+        {logos.map((l) => (
+          <li key={l.name} className="flex h-10 items-center">
+            <img src={l.src} alt={l.name} className={`${l.h} w-auto max-w-full object-contain opacity-60 grayscale brightness-0`} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function Header() {
+  return (
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+      <a href="/" className="font-mono text-sm font-medium">array<span className="text-primary">_</span>labs</a>
+      <nav className="flex items-center gap-4 md:gap-6">
+        <a href="/about/" className="label hover:text-foreground">About</a>
+        <a href="https://ranamumtaz.substack.com/" target="_blank" rel="noopener noreferrer" className="label hover:text-foreground">Substack ↗</a>
+        <a href="/#contact" className="label hover:text-foreground">Contact →</a>
+      </nav>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="bg-ink pb-10 text-ink-foreground">
+      <div className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs opacity-60">
+        <span>array_labs</span>
+        <span className="flex gap-6">
+          <a href="https://www.linkedin.com/in/ranamumtaz" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
+          <span>© {YEAR} Array Labs</span>
+        </span>
+      </div>
+    </footer>
+  );
+}
+
+export function Section({ id, label, title, intro, tight, children }) {
+  return (
+    <section id={id} className={`border-t ${tight ? "py-14 md:py-16" : "py-24 md:py-32"}`}>
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-6 md:grid-cols-12">
           <p className="label md:col-span-3">{label}</p>
@@ -49,7 +89,7 @@ function Section({ id, label, title, intro, children }) {
             {intro && <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
           </div>
         </div>
-        <div className="mt-16">{children}</div>
+        <div className={tight ? "mt-10" : "mt-16"}>{children}</div>
       </div>
     </section>
   );
@@ -61,59 +101,44 @@ export default function App() {
   const ctaLabel = picked === null ? "Book a 20-minute call" : `Book a call: ${moments[picked].short.toLowerCase()}`;
   return (
     <main>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" className="font-mono text-sm font-medium">array<span className="text-primary">_</span>labs</a>
-        <nav className="flex items-center gap-6">
-          <a href="https://ranamumtaz.substack.com/" target="_blank" rel="noopener noreferrer" className="label hover:text-foreground">Substack ↗</a>
-          <a href="#contact" className="label hover:text-foreground">Contact →</a>
-        </nav>
-      </header>
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-16">
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-[1fr_auto] md:gap-16">
-          <div>
-            <p className="label animate-rise">Fractional product leadership</p>
-            <h1 className="animate-rise mt-6 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
+      <Header />
+      <section className="mx-auto max-w-6xl px-6 pb-12 pt-4 md:pb-14 md:pt-10">
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="flex flex-col">
+            <p className="label animate-rise order-1">Fractional product leadership</p>
+            <h1 className="animate-rise order-2 mt-4 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
               Product leadership for the moments that <em className="text-primary">decide what's next.</em>
             </h1>
-            <div className="animate-rise mt-10 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
-              <p>AI is changing how products are built. Companies are racing to win new AI-native users and to use AI to solve their existing customers' problems better.</p>
-              <p>While building has become easy, building the right product hasn't. Many companies have shipped AI features that users are not engaging with. When barriers to build are low, what sets you apart is effective product leadership.</p>
-              <p>That's where I come in. I review your goals, people, product and processes. Then I craft a clear strategy, drive alignment with stakeholders around it and kickstart execution. Once the work is moving, I stay on as an advisor and a coach so the execution goes smoothly and you are achieving your business goals.</p>
-              <p>I work with two kinds of companies at this moment:</p>
-              <ul className="list-disc space-y-2 pl-6">
-                <li>Established SaaS companies with customers and revenue whose growth has stalled. They are building AI-native products (0 to 1) and are struggling to drive adoption, engagement and grow revenue.</li>
-                <li>Startups that have raised a significant round and need a clear product strategy so they can scale.</li>
-              </ul>
+            <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
+              <p>AI is changing how products are built. Companies are racing to win new AI-native users and to use AI to solve their existing customers' problems better. While building is easier, building the right product isn't. Low barriers to building make effective product leadership key to engagement.</p>
+              <p>That's where I come in. I review your goals, people, product and processes and craft a clear strategy, drive alignment with stakeholders and kickstart execution.</p>
+              <p>I focus on serving three distinct types of clients: established companies facing AI-driven market disruption, well-funded startups aiming to scale efficiently, and growth-stalled businesses seeking new strategic levers to regain momentum.</p>
             </div>
-            <div className="animate-rise mt-10 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
+            <div className="animate-rise order-3 mt-6 flex flex-wrap gap-3 md:order-4 md:mt-8" style={{ animationDelay: "240ms" }}>
               <a href="#contact" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Tell me where you are</a>
               <a href="#moments" className="rounded-md border border-foreground/20 px-6 py-3 text-sm font-medium transition hover:border-foreground">See the three moments</a>
             </div>
+            <div className="animate-rise order-5 mt-12 border-t pt-8 md:hidden" style={{ animationDelay: "320ms" }}>
+              <LogoGrid />
+            </div>
           </div>
           <div className="animate-rise order-first shrink-0 md:order-last" style={{ animationDelay: "160ms" }}>
-            <div className="mx-auto aspect-[4/5] w-44 overflow-hidden rounded-2xl md:mx-0 md:w-60 lg:w-72">
+            <div className="mx-auto aspect-[4/5] w-32 overflow-hidden rounded-2xl md:mx-0 md:w-60 lg:w-72">
               <img src="/images/rana-headshot.jpg" alt="Portrait of Rana Mumtaz" width="750" height="1003"
                 className="h-full w-full object-cover object-top" />
             </div>
+            <div className="mt-8 hidden w-60 md:block lg:w-72">
+              <LogoGrid />
+            </div>
           </div>
         </div>
-        <div className="animate-rise mt-20 border-t pt-10" style={{ animationDelay: "320ms" }}>
-          <p className="label">Product leadership at</p>
-          <ul className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-8 lg:flex-nowrap lg:justify-between lg:gap-x-6">
-            {logos.map((l) => (
-              <li key={l.name} className="flex items-center">
-                <img src={l.src} alt={l.name} className={`${l.h} w-auto opacity-60 grayscale brightness-0`} loading="lazy" decoding="async" />
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
-      <Section id="moments" label="Where I can help" title="Three moments. One kind of problem." intro="They look different from the inside, but each one comes down to the same question: is the product strategy strong enough for what the company is about to do?">
+      <Section id="moments" tight label="Where I can help" title="Three moments. One kind of problem." intro="They look different from the inside, but each one comes down to the same question: is the product strategy strong enough for what the company is about to do?">
         <div className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3">
           {moments.map((m) => (
             <article key={m.short} className="flex flex-col bg-card p-8 transition hover:bg-accent/40">
               <p className="label mt-1">{m.tag}</p>
-              <h3 className="mt-8 text-3xl leading-tight">{m.title}</h3>
+              <h3 className="mt-6 text-3xl leading-tight">{m.title}</h3>
               <p className="mt-2 font-medium">{m.sub}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{m.body}</p>
               <ul className="mt-6 mb-8 space-y-2 text-sm">
@@ -127,7 +152,7 @@ export default function App() {
           ))}
         </div>
       </Section>
-      <Section label="How it works" title="Start where you are. Go as far as you need." intro="Most engagements follow the same path, and the growth diagnostic is a focused version of the first step. You can start at any step and stop at any step.">
+      <Section tight label="How it works" title="Start where you are. Go as far as you need." intro="Most engagements follow the same path, and the growth diagnostic is a focused version of the first step. You can start at any step and stop at any step.">
         <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.name} className="border-t-2 border-foreground pt-6" style={{ borderTopColor: "#151515" }}>
@@ -138,21 +163,11 @@ export default function App() {
           ))}
         </ol>
       </Section>
-      <Section label="How I work" title="What you can expect.">
+      <Section tight label="How I work" title="What you can expect.">
         <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
           {principles.map((p) => (
             <div key={p.t}><h3 className="text-2xl">{p.t}</h3><p className="mt-3 text-muted-foreground leading-relaxed">{p.b}</p></div>
           ))}
-        </div>
-      </Section>
-      <Section label="About" title="Rana Mumtaz">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="space-y-6 text-lg leading-relaxed md:col-span-7 md:col-start-4">
-            <p>Array Labs is how I work with a small number of companies at a time, as an interim or fractional CPO, on the problems where senior product leadership changes the outcome.</p>
-            <ul className="flex flex-wrap gap-2 pt-2">
-              {skills.map((s) => <li key={s} className="rounded-full border px-3 py-1 font-mono text-xs">{s}</li>)}
-            </ul>
-          </div>
         </div>
       </Section>
       <section id="contact" className="bg-ink py-24 text-ink-foreground md:py-32">
@@ -172,15 +187,7 @@ export default function App() {
           </div>
         </div>
       </section>
-      <footer className="bg-ink pb-10 text-ink-foreground">
-        <div className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs opacity-60">
-          <span>array_labs</span>
-          <span className="flex gap-6">
-            <a href="https://www.linkedin.com/in/ranamumtaz" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
-            <span>© {YEAR} Array Labs</span>
-          </span>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }
