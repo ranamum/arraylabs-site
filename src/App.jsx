@@ -159,7 +159,11 @@ export default function App() {
       </section>
       <footer className="bg-ink pb-10 text-ink-foreground">
         <div className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs opacity-60">
-          <span>array_labs</span><span>© {YEAR} Array Labs</span>
+          <span>array_labs</span>
+          <span className="flex gap-6">
+            <a href="https://www.linkedin.com/in/ranamumtaz" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
+            <span>© {YEAR} Array Labs</span>
+          </span>
         </div>
       </footer>
     </main>
