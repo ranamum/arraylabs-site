@@ -62,7 +62,10 @@ export default function App() {
     <main>
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <a href="#" className="font-mono text-sm font-medium">array<span className="text-primary">_</span>labs</a>
-        <a href="#contact" className="label hover:text-foreground">Contact →</a>
+        <nav className="flex items-center gap-6">
+          <a href="https://ranamumtaz.substack.com/" target="_blank" rel="noopener noreferrer" className="label hover:text-foreground">Substack ↗</a>
+          <a href="#contact" className="label hover:text-foreground">Contact →</a>
+        </nav>
       </header>
       <section className="mx-auto max-w-6xl px-6 pb-24 pt-16 md:pt-28">
         <p className="label animate-rise">Fractional product leadership</p>
