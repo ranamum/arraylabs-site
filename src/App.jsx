@@ -54,10 +54,30 @@ function LogoGrid() {
   );
 }
 
+const LOGO_CELLS = [[1, 0], [2, 0], [3, 0], [0, 1], [4, 1], [0, 2], [1, 2], [3, 2], [4, 2], [0, 3], [4, 3], [0, 4], [4, 4]];
+
+export function LogoMark({ className }) {
+  return (
+    <svg viewBox="0 0 830 830" className={className} aria-hidden="true">
+      {LOGO_CELLS.map(([c, r]) => <rect key={`${c}-${r}`} x={c * 170} y={r * 170} width="150" height="150" rx="28" fill="currentColor" />)}
+      <rect x="340" y="340" width="150" height="150" rx="28" fill="#ff4d2e" />
+    </svg>
+  );
+}
+
+export function Logo({ wordmarkClass = "" }) {
+  return (
+    <span className="flex items-center gap-2">
+      <LogoMark className="h-7 w-7" />
+      <span className={`font-['Montserrat'] text-lg font-bold tracking-tight ${wordmarkClass}`}>ArrayLabs<span className="text-[#ff4d2e]">.ai</span></span>
+    </span>
+  );
+}
+
 export function Header() {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-      <a href="/" className="font-mono text-sm font-medium">array<span className="text-primary">_</span>labs</a>
+      <a href="/" aria-label="ArrayLabs.ai home" className="text-[#0f1b2d]"><Logo wordmarkClass="hidden sm:inline" /></a>
       <nav className="flex items-center gap-4 md:gap-6">
         <a href="/about/" className="label hover:text-foreground">About</a>
         <a href="https://ranamumtaz.substack.com/" target="_blank" rel="noopener noreferrer" className="label hover:text-foreground">Substack ↗</a>
@@ -70,9 +90,9 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-ink pb-10 text-ink-foreground">
-      <div className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs opacity-60">
-        <span>array_labs</span>
-        <span className="flex gap-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs">
+        <span className="text-ink-foreground"><Logo /></span>
+        <span className="flex gap-6 opacity-60">
           <a href="https://www.linkedin.com/in/ranamumtaz" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
           <span>© {YEAR} Array Labs</span>
         </span>
