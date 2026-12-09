@@ -13,6 +13,17 @@ const caseStudies = [
     ],
   },
   {
+    category: "AI product, 0 to 1",
+    company: "Stealth startup",
+    title: "Outbound AI voice agents for home care staffing, from idea to market",
+    featured: true,
+    metrics: [["<3 months", "From idea to MVP and selling in market"], ["0 to 1", "Strategy, pricing, GTM, roadmap and stack"], ["Principal Engineer", "Hired to build the MVP"]],
+    body: [
+      "Home care agencies send caregivers to help older adults with daily needs in their own homes. Staffing those visits is manual, slow and stressful, and open shifts are often filled in a last-minute scramble. An early-stage founder set out to fix this with outbound AI voice agents that fill open care slots for staffers.",
+      "I worked with the founder to define the core customer needs and the vision. From there, I shaped a high-level strategy, pricing and go-to-market plan, and turned it into a clear roadmap. I helped hire a principal engineer, choose the tech stack and build the MVP. In under three months, the company went from idea to selling in market.",
+    ],
+  },
+  {
     category: "AI enablement",
     company: "DocuSign",
     title: "Hands-on agentic development workshop for product managers",
