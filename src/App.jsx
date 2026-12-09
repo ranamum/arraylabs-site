@@ -138,9 +138,9 @@ export default function App() {
             </h1>
             <p className="animate-rise order-2 mt-5 max-w-3xl border-l-2 border-primary pl-4 font-serif text-xl leading-snug md:text-2xl" style={{ animationDelay: "120ms" }}>When anyone can build, product leadership is what drives adoption and revenue.</p>
             <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
+              <p>I help companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
               <p>In the face of AI disruption, companies are racing to win new AI-native users and build AI-powered products that solve their existing customers' problems. While building has become easy, building the right product hasn't.</p>
               <p>That's where I come in. I help create a clear vision, product strategy and roadmap, align stakeholders and kickstart execution. I then stay on as an advisor to see the plan through.</p>
-              <p>I work with companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
             </div>
             <div className="animate-rise order-3 mt-6 flex flex-wrap gap-3 md:order-4 md:mt-8" style={{ animationDelay: "240ms" }}>
               <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Book a 30 min free discovery call</a>
