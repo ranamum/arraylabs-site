@@ -30,6 +30,7 @@ const logos = [
   { name: "Perforce", src: "/logos/perforce.svg", h: "h-5 md:h-6" },
   { name: "Tempo Software", src: "/logos/tempo.svg", h: "h-5 md:h-6" },
   { name: "Delphia", src: "/logos/delphia.svg", h: "h-6 md:h-7" },
+  { name: "DocuSign", src: "/logos/docusign.svg", h: "h-5 md:h-6" },
 ];
 const stats = [
   { value: "20+", label: "Years building products" },
