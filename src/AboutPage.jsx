@@ -2,6 +2,18 @@ import { Header, Footer, Section, skills } from "./App.jsx";
 
 const caseStudies = [
   {
+    category: "AI product strategy",
+    company: "InSite Intelligence",
+    title: "AI product strategy for a late-stage SaaS company in the facilities data and insights space",
+    featured: true,
+    metrics: [["<3 months", "From assessment to execution"], ["Board-aligned", "AI strategy backed by the CEO, CMO and board"], ["Head of Engineering", "Hired to lead execution"]],
+    body: [
+      "InSite Intelligence is a PE-backed SaaS company that has provided facilities data and insights to management teams in real estate, hospitality and healthcare for more than 20 years. Its customers were highly engaged and loyal, but growth had slowed and their needs were changing. They wanted AI-powered products that let them get their daily work done simply by talking to them.",
+      "I assessed the business by speaking with internal stakeholders and customers to understand the state of the company and their business goals. I then mapped the competition and where the market was heading. From that, I built a product strategy with a clear vision, ideal customer profile and target vertical, focused on customers' hardest pain points. I defined what to build in terms of jobs to be done, prioritized them into an MVP, phase 1 and phase 2, and turned that into an AI product roadmap. I worked with the CEO and CMO to align the board around the strategy, and helped hire their head of engineering to lead execution. In under three months, the company went from talking about AI products to actually executing on them with a clear AI strategy.",
+    ],
+  },
+  {
+    category: "Growth",
     company: "GoDaddy",
     title: "Website Builder conversion and retention",
     metrics: [["70%", "Higher conversion in 3 quarters"], ["2X", "Conversion vs. competitors"], ["$20M", "Additional ARR"]],
@@ -11,6 +23,7 @@ const caseStudies = [
     ],
   },
   {
+    category: "Growth",
     company: "Spin Scooters",
     title: "Rides per scooter and unit economics",
     metrics: [["Double-digit", "Growth in rides per scooter"], ["80%", "Net revenue growth"], ["$30M", "Revenue"]],
@@ -46,12 +59,12 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <Section tight id="case-studies" label="Case studies" title="Growth">
+      <Section tight id="case-studies" label="Case studies" title="Selected work.">
         <div className="grid gap-6 md:grid-cols-2">
           {caseStudies.map((c) => (
-            <article key={c.company} className="flex flex-col rounded-lg border bg-card p-8">
-              <p className="label">{c.company}</p>
-              <h3 className="mt-4 text-3xl leading-tight">{c.title}</h3>
+            <article key={c.company} className={`flex flex-col rounded-lg border bg-card p-8 ${c.featured ? "md:col-span-2" : ""}`}>
+              <p className="label">{c.category} · {c.company}</p>
+              <h3 className={`mt-4 text-3xl leading-tight ${c.featured ? "max-w-3xl" : ""}`}>{c.title}</h3>
               <ul className="mt-6 grid grid-cols-1 gap-3 border-y py-5 sm:grid-cols-3 sm:gap-4">
                 {c.metrics.map(([v, l]) => (
                   <li key={l} className="flex items-baseline gap-3 sm:block">
@@ -60,7 +73,7 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
+              <div className={`mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground ${c.featured ? "md:columns-2 md:gap-10 md:space-y-0 [&>p]:md:mb-4 [&>p]:break-inside-avoid-column" : ""}`}>
                 {c.body.map((t) => <p key={t}>{t}</p>)}
               </div>
             </article>

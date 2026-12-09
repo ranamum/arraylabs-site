@@ -4,12 +4,12 @@ const CALENDLY = "https://calendly.com/ranamum/30min";
 const YEAR = new Date().getFullYear();
 
 const moments = [
-  { tag: "Established SaaS", title: "AI is changing your market.", sub: "Compete with AI-native products.", body: "Your customers are comparing you with products built on AI from day one. I help you close that gap and turn AI into revenue.", items: ["Building new AI-powered products", "GTM strategy including pricing and packaging", "Moving teams to fast, iterative cycles that ship AI products and drive adoption"], format: "AI product strategy", length: "8–12 weeks", short: "AI is changing the market" },
+  { tag: "Established SaaS", title: "AI is changing your market.", sub: "Compete with AI-native products.", body: "Your customers are comparing you with products built on AI from day one. I help you close that gap and turn AI into revenue.", items: ["Building new AI-powered products", "GTM strategy including pricing and packaging", "Moving teams to fast, iterative cycles that ship AI products and drive adoption"], format: "AI product sprint", length: "8–12 weeks", short: "AI is changing our market" },
   { tag: "Series A–D", title: "You just raised.", sub: "Build momentum after a fresh round of funding.", body: "In 8–12 weeks, I turn a fresh round into a product strategy your board believes in and a team that is already executing on it.", items: ["Product strategy and roadmap tied to the raise", "Product org design, from first hires to scaling teams", "OKRs the team owns that can be measured and reported"], format: "Post-raise sprint", length: "8–12 weeks", short: "We just raised" },
-  { tag: "Any stage", title: "Growth has stalled.", sub: "Find out why, then fix it.", body: "When growth stalls, the cause is usually strategy, not tactics. In 1–3 weeks, I find out why users stopped engaging and what levers we can pull to restart growth.", items: ["Funnel, cohort and competitor review", "A clear account of why engagement stalled", "Three bets to restart growth, with the evidence"], format: "Growth diagnostic", length: "1–3 weeks", short: "Growth has stalled" },
+  { tag: "Any stage", title: "Growth has stalled.", sub: "Find out why, then fix it.", body: "When growth stalls, the cause is usually strategy, not tactics. In 1–3 weeks, I find out where growth broke down (acquisition, activation, engagement or retention) and which levers will restart it.", items: ["Funnel, cohort and competitor review", "A clear account of why growth stalled", "Three bets to restart growth, with the evidence behind each"], format: "Growth diagnostic", length: "1–3 weeks", short: "Growth has stalled" },
 ];
 const steps = [
-  { when: "Weeks 1–3", name: "Diagnose", body: "We find out what is really holding the product back. Often the stalled metric, the stuck AI plan and the unclear roadmap are the same problem." },
+  { when: "Weeks 1–3", name: "Diagnose", body: "I find out what's really holding the product back. Often the stalled metric, the stuck AI plan and the unclear roadmap are the same problem." },
   { when: "Weeks 4–6", name: "Strategize", body: "A product strategy, org plan and OKRs your team can run with. For AI, that includes which workflows to rebuild and how to charge for them." },
   { when: "Weeks 7–12", name: "Implement", body: "I work with the team to turn the plan into shipped work, and set up the planning, reviews and OKR check-ins that keep it on track." },
   { when: "Ongoing", name: "Advise", body: "I stay on as your advisor while the plan takes hold, and help you hire the full-time leader who takes it from there." },
@@ -136,9 +136,9 @@ export default function App() {
               Product leadership for the moments that <em className="text-primary">decide what's next.</em>
             </h1>
             <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
-              <p>AI is changing how products are built. Companies are racing to win new AI-native users and to use AI to solve their existing customers' problems better. While building is easier, building the right product isn't. Low barriers to building make effective product leadership key to engagement.</p>
-              <p>That's where I come in. I review your goals, people, product and processes and craft a clear strategy, drive alignment with stakeholders and kickstart execution.</p>
-              <p>I focus on serving three distinct types of clients: established companies facing AI-driven market disruption, well-funded startups aiming to scale efficiently, and growth-stalled businesses seeking new strategic levers to regain momentum.</p>
+              <p>AI is changing how products are built. Companies are racing to win new AI-native users and to use AI to solve their existing customers' problems better. While building has become easy, building the right product hasn't. When anyone can build, product leadership is what drives adoption and revenue.</p>
+              <p>That's where I come in. I review your goals, people, product and processes, craft a clear strategy, align your stakeholders and kickstart execution. Once the work is moving, I stay on as an advisor until the plan takes hold.</p>
+              <p>I work with companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
             </div>
             <div className="animate-rise order-3 mt-6 flex flex-wrap gap-3 md:order-4 md:mt-8" style={{ animationDelay: "240ms" }}>
               <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="rounded-md bg-ink px-6 py-3 text-sm font-medium text-ink-foreground transition hover:bg-primary">Book a 30 min free discovery call</a>
@@ -186,7 +186,7 @@ export default function App() {
           ))}
         </div>
       </Section>
-      <Section tight label="How it works" title="Start where you are. Go as far as you need." intro="Most engagements follow the same path, and the growth diagnostic is a focused version of the first step. You can start at any step and stop at any step.">
+      <Section tight label="How it works" title="Start where you are. Go as far as you need." intro="Most engagements follow the same path. The growth diagnostic is a focused version of the first two steps. You can start at any step and stop at any step.">
         <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.name} className="border-t-2 border-foreground pt-6" style={{ borderTopColor: "#151515" }}>
@@ -217,7 +217,7 @@ export default function App() {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <a href={booking} target="_blank" rel="noopener noreferrer" className="rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">Book a 30 min free discovery call</a>
+            <a href={booking} target="_blank" rel="noopener noreferrer" className="rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">Book a free 30-minute discovery call</a>
           </div>
         </div>
       </section>
