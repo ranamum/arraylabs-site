@@ -136,9 +136,10 @@ export default function App() {
             <h1 className="animate-rise order-2 mt-4 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
               Product leadership for the moments that <em className="text-primary">decide what's next.</em>
             </h1>
+            <p className="animate-rise order-2 mt-5 max-w-3xl border-l-2 border-primary pl-4 font-serif text-xl leading-snug md:text-2xl" style={{ animationDelay: "120ms" }}>When anyone can build, product leadership is what drives adoption and revenue.</p>
             <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
-              <p>AI is changing how products are built. Companies are racing to win new AI-native users and to use AI to solve their existing customers' problems better. While building has become easy, building the right product hasn't. When anyone can build, product leadership is what drives adoption and revenue.</p>
-              <p>That's where I come in. I review your goals, people, product and processes, craft a clear strategy, align your stakeholders and kickstart execution. Once the work is moving, I stay on as an advisor until the plan takes hold.</p>
+              <p>In the face of AI disruption, companies are racing to win new AI-native users and build AI-powered products that solve their existing customers' problems. While building has become easy, building the right product hasn't.</p>
+              <p>That's where I come in. I help create a clear vision, product strategy and roadmap, align stakeholders and kickstart execution. I then stay on as an advisor to see the plan through.</p>
               <p>I work with companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
             </div>
             <div className="animate-rise order-3 mt-6 flex flex-wrap gap-3 md:order-4 md:mt-8" style={{ animationDelay: "240ms" }}>
