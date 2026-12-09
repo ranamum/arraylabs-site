@@ -6,7 +6,7 @@ const caseStudies = [
     company: "InSite Intelligence",
     title: "AI product strategy for a late-stage SaaS company in the facilities data and insights space",
     featured: true,
-    metrics: [["<3 months", "From assessment to execution"], ["Board-aligned", "AI strategy backed by the CEO, CMO and board"], ["Head of Engineering", "Hired to lead execution"]],
+    metrics: [["<3 months", "From assessment to execution"], ["Board-aligned", "AI strategy backed by the CEO, CMO and board"], ["Kickstarted execution", "Hired head of engineering"]],
     body: [
       "InSite Intelligence is a PE-backed SaaS company that has provided facilities data and insights to management teams in real estate, hospitality and healthcare for more than 20 years. Its customers were highly engaged and loyal, but they were facing AI disruption and customer needs were changing. InSite wanted to build AI-powered products that let their users engage by simply chatting with them.",
       "I assessed the business by speaking with internal stakeholders and customers to understand the state of the company and their business goals. I then mapped the competition and where the market was heading. From that, I built a product strategy with a clear vision, ideal customer profile and target vertical, focused on customers' hardest pain points. I defined what to build in terms of jobs to be done, prioritized them into an MVP, phase 1 and phase 2, and turned that into an AI product roadmap. I worked with the CEO and CMO to align the board around the strategy, and helped hire their head of engineering to lead execution. In under three months, the company went from talking about AI products to actually executing on them with a clear AI strategy.",
