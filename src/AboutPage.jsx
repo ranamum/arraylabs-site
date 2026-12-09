@@ -13,6 +13,17 @@ const caseStudies = [
     ],
   },
   {
+    category: "AI enablement",
+    company: "DocuSign",
+    title: "Hands-on agentic development workshop for product managers",
+    featured: true,
+    metrics: [["60", "Product managers in the room"], ["1 day", "From setup to a finished first project"], ["Hands-on", "Each PM built a tool for a problem from their own work"]],
+    body: [
+      "Alongside other product and engineering leaders, I co-facilitated a one-day agentic development workshop with Claude for about 60 DocuSign product managers.",
+      "We started with the basics: setting up the command line and getting Claude running. Then each PM picked a problem they face in their daily work and built a simple product to solve it. We worked side by side with them at every step until their project was finished. By the end of the day, PMs who had started with setup were building with AI agents on their own.",
+    ],
+  },
+  {
     category: "Growth",
     company: "GoDaddy",
     title: "Website Builder conversion and retention",
