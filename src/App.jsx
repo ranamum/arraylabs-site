@@ -129,16 +129,17 @@ export default function App() {
   return (
     <main>
       <Header />
-      <section className="mx-auto max-w-6xl px-6 pb-12 pt-4 md:pb-14 md:pt-10">
+      <section className="mx-auto max-w-6xl px-6 pb-12 pt-4 md:pb-14 md:pt-6">
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_auto] md:items-center md:gap-16">
           <div className="flex flex-col">
             <p className="label animate-rise order-1">Fractional Chief Product Officer</p>
             <h1 className="animate-rise order-2 mt-4 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
-              When anyone can build, product leadership is what drives <em className="text-primary">adoption and revenue.</em>
+              While building has become easy, <em className="text-primary">building the right product hasn't.</em>
             </h1>
+            <p className="animate-rise order-2 mt-5 max-w-3xl border-l-2 border-primary pl-4 font-serif text-xl leading-snug md:text-2xl" style={{ animationDelay: "120ms" }}>Strategic product leadership that helps you accelerate time to market and drive adoption and revenue.</p>
             <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
               <p>I help companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
-              <p>In the face of AI disruption, companies are racing to win new AI-native users and build AI-powered products that solve their existing customers' problems. While building has become easy, building the right product hasn't.</p>
+              <p>In the face of AI disruption, companies are racing to win new AI-native users and build AI-powered products that solve their existing customers' problems.</p>
               <p>That's where I come in. I help create a clear vision, product strategy and roadmap, align stakeholders and kickstart execution. I then stay on as an advisor to see the plan through.</p>
             </div>
             <div className="animate-rise order-3 mt-6 flex flex-wrap gap-3 md:order-4 md:mt-8" style={{ animationDelay: "240ms" }}>
