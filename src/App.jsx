@@ -46,8 +46,8 @@ function bookingUrl(picked) {
 function LogoGrid() {
   return (
     <>
-      <p className="label text-center">Product leadership at</p>
-      <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 lg:flex-nowrap lg:justify-between lg:gap-x-6">
+      <h2 className="sr-only">Companies I have worked with</h2>
+      <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 lg:flex-nowrap lg:justify-between lg:gap-x-6">
         {logos.map((l) => (
           <li key={l.name} className="flex h-9 items-center">
             <img src={l.src} alt={l.name} className={`${l.h} w-auto max-w-full object-contain opacity-60 grayscale brightness-0`} loading="lazy" decoding="async" />
@@ -136,7 +136,7 @@ export default function App() {
             <h1 className="animate-rise order-2 mt-4 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
               While building has become easy, <em className="text-primary">building the right product hasn't.</em>
             </h1>
-            <p className="animate-rise order-2 mt-5 max-w-3xl border-l-2 border-primary pl-4 font-serif text-xl leading-snug md:text-2xl" style={{ animationDelay: "120ms" }}>Strategic product leadership that helps you accelerate time to market and drive adoption and revenue.</p>
+            <p className="animate-rise order-2 mt-5 max-w-3xl border-l-2 border-primary pl-4 font-serif text-xl leading-snug md:text-2xl" style={{ animationDelay: "120ms" }}>Strategic leadership that accelerates time to market and drives adoption and revenue.</p>
             <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
               <p>I help companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
               <p>In the face of AI disruption, companies are racing to win new AI-native users and build AI-powered products that solve their existing customers' problems.</p>

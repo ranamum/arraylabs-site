@@ -57,6 +57,54 @@ const caseStudies = [
 ];
 
 
+const background = [
+  {
+    when: "2023–Now",
+    org: "Array Labs",
+    role: "Fractional CPO and product advisor",
+    text: "",
+    bullets: [
+      ["Yahoo Mail", "Interim product leader, building an agentic assistant that helps users get through their inbox with ease, and launching subscription products in 5 international markets"],
+      ["InSite Intelligence", "Fractional CPO at a B2B SaaS company providing building data and insights"],
+      ["Stealth startup", "Fractional CPO at an agentic AI startup automating complex federal budgeting workflows"],
+      ["Stealth startup", "Fractional CPO building outbound AI voice agents that fill open caregiver shifts"],
+      ["Late-stage SaaS", "Interim head of product growth, with double-digit gains in trial-to-paid conversion, a 10X improvement in adoption and 80% higher monetization"],
+      ["Revi", "Product advisor on an agentic AI consumer product for busy professionals' everyday food needs"],
+      ["Prontopia", "Product advisor on product-market fit and go-to-market"],
+    ],
+  },
+  {
+    when: "2021–2025",
+    org: "Advising and teaching",
+    role: "",
+    text: "",
+    bullets: [
+      ["Section", "Guest lecturer on product-market fit and product ideation (2024–2025)"],
+      ["First Round Capital", "Fast Track mentor to product managers and early-stage founders (2021–2022)"],
+    ],
+  },
+  {
+    when: "2022–2023",
+    org: "Delphia",
+    role: "Head of Product",
+    text: "Hired by the CPO to own the full product portfolio: a retail investing app, an AI/ML data platform, a Web3 token and a sweepstakes product. Refocused the company on product-market fit before growth spend, cutting $2M a year in marketing and extending runway by 6–12 months. Launched the Delphia 500, a portfolio built to beat the S&P 500, and grew the PM team from 1 to 4 while leading more than 50 people across product, engineering and UX.",
+  },
+  {
+    when: "2019–2022",
+    org: "Spin (Ford Mobility)",
+    role: "Head of Product, Monetization, Payments, Risk, PaaS & MaaS",
+    text: "Hired by the CEO to stop payments fraud, which I curtailed in under 6 weeks, avoiding a shutdown by the Visa network. Raised revenue yield from 54% to 93% ($30M revenue impact) and cut payment transaction costs by $15M. Built payments-as-a-service and mobility-as-a-service platforms from 0 to 1, launching Spin on Google Maps and the Lyft app and raising rides per scooter by 10%.",
+  },
+  {
+    when: "2017–2019",
+    org: "GoDaddy",
+    role: "Growth Product Leader",
+    text: "Increased conversion by 50% for the website builder for small businesses, and led its move from a 30-day trial to freemium. Redesigned onboarding to lift engagement by 80%, and ran hundreds of A/B experiments with product marketing and product leaders across business units.",
+  },
+];
+
+const education = [["The Wharton School", "MBA"], ["Drexel University", "MS in Engineering"], ["Reforge", "Partner"]];
+
 export default function AboutPage() {
   return (
     <main className="flex min-h-screen flex-col">
@@ -101,6 +149,36 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
+      </Section>
+      <Section tight id="background" label="Background" title="Experience.">
+        <ol className="max-w-4xl">
+          {background.map((b) => (
+            <li key={b.org} className="grid gap-2 border-t py-6 md:grid-cols-[9rem_1fr] md:gap-8">
+              <p className="label pt-1">{b.when}</p>
+              <div>
+                <p className="leading-relaxed text-muted-foreground">
+                  <strong className="font-semibold text-foreground">{b.org}</strong>
+                  <span className="text-foreground">{b.role ? ` — ${b.role}.` : ""}</span> {b.text}
+                </p>
+                {b.bullets && (
+                  <ul className="mt-3 space-y-2 leading-relaxed text-muted-foreground">
+                    {b.bullets.map(([name, what]) => (
+                      <li key={what} className="flex gap-3"><span className="text-primary" aria-hidden="true">→</span><span><strong className="font-semibold text-foreground">{name}</strong> — {what}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+          <li className="grid gap-2 border-y py-6 md:grid-cols-[9rem_1fr] md:gap-8">
+            <p className="label pt-1">Education</p>
+            <ul className="space-y-2 leading-relaxed text-muted-foreground">
+              {education.map(([school, what]) => (
+                <li key={school} className="flex gap-3"><span className="text-primary" aria-hidden="true">→</span><span><strong className="font-semibold text-foreground">{school}</strong> — {what}</span></li>
+              ))}
+            </ul>
+          </li>
+        </ol>
       </Section>
       <Footer />
     </main>
