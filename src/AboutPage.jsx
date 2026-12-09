@@ -38,10 +38,10 @@ const caseStudies = [
     category: "Growth",
     company: "GoDaddy",
     title: "Website Builder conversion and retention",
-    metrics: [["70%", "Higher conversion in 3 quarters"], ["2X", "Conversion vs. competitors"], ["$20M", "Additional ARR"]],
+    metrics: [["50%", "Higher conversion in 3 quarters"], ["2X", "Conversion vs. competitors"], ["$20M", "Additional ARR"]],
     body: [
       "As a Growth Product Leader at GoDaddy, I improved conversion and retention for the GoCentral Website Builder, a product generating millions of dollars in revenue.",
-      "By bringing a user-first, data-driven, hypothesis-testing approach, I improved conversion rates by 70% in 3 quarters, 2X our competition. This yielded $20M in additional ARR for the business.",
+      "By bringing a user-first, data-driven, hypothesis-testing approach, I improved conversion rates by 50% in 3 quarters, 2X our competition. This yielded $20M in additional ARR for the business.",
     ],
   },
   {

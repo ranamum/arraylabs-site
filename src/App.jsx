@@ -4,7 +4,7 @@ const CALENDLY = "https://calendly.com/ranamum/30min";
 const YEAR = new Date().getFullYear();
 
 const moments = [
-  { tag: "Established SaaS", title: "AI is changing your market.", sub: "Compete with AI-native products.", body: "Your customers are comparing you with products built on AI from day one. I help you close that gap and turn AI into revenue.", items: ["Building new AI-powered products", "GTM strategy including pricing and packaging", "Moving teams to fast, iterative cycles that ship AI products and drive adoption"], format: "AI product sprint", length: "8–12 weeks", short: "AI is changing our market" },
+  { tag: "Established tech", title: "AI is changing your market.", sub: "Compete with AI-native products.", body: "Your customers are comparing you with products built on AI from day one. I help you close that gap and turn AI into revenue.", items: ["Building new AI-powered products", "GTM strategy including pricing and packaging", "Moving teams to fast, iterative cycles that ship AI products and drive adoption"], format: "AI product sprint", length: "8–12 weeks", short: "AI is changing our market" },
   { tag: "Series A–D", title: "You just raised.", sub: "Build momentum after a fresh round of funding.", body: "In 8–12 weeks, I turn a fresh round into a product strategy your board believes in and a team that is already executing on it.", items: ["Product strategy and roadmap tied to the raise", "Product org design, from first hires to scaling teams", "OKRs the team owns that can be measured and reported"], format: "Post-raise sprint", length: "8–12 weeks", short: "We just raised" },
   { tag: "Any stage", title: "Growth has stalled.", sub: "Find out why, then fix it.", body: "When growth stalls, the cause is usually strategy, not tactics. In 1–3 weeks, I find out where growth broke down (acquisition, activation, engagement or retention) and which levers will restart it.", items: ["Funnel, cohort and competitor review", "A clear account of why growth stalled", "Three bets to restart growth, with the evidence behind each"], format: "Growth diagnostic", length: "1–3 weeks", short: "Growth has stalled" },
 ];
@@ -138,7 +138,7 @@ export default function App() {
             </h1>
             <p className="animate-rise order-2 mt-5 max-w-3xl border-l-2 border-primary pl-4 font-serif text-xl leading-snug md:text-2xl" style={{ animationDelay: "120ms" }}>Strategic leadership that accelerates time to market and drives adoption and revenue.</p>
             <div className="animate-rise order-4 mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted-foreground md:order-3 md:mt-6" style={{ animationDelay: "160ms" }}>
-              <p>I help companies at three moments: established SaaS companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
+              <p>I help companies at three moments: established tech companies facing AI-driven disruption, startups that have just raised and need to scale, and businesses at any stage whose growth has stalled.</p>
               <p>In the face of AI disruption, companies are racing to win new AI-native users and build AI-powered products that solve their existing customers' problems.</p>
               <p>That's where I come in. I help create a clear vision, product strategy and roadmap, align stakeholders and kickstart execution. I then stay on as an advisor to see the plan through.</p>
             </div>
