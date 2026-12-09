@@ -130,9 +130,9 @@ export default function App() {
     <main>
       <Header />
       <section className="mx-auto max-w-6xl px-6 pb-12 pt-4 md:pb-14 md:pt-10">
-        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_auto] md:gap-16">
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_auto] md:items-center md:gap-16">
           <div className="flex flex-col">
-            <p className="label animate-rise order-1">Fractional product leadership</p>
+            <p className="label animate-rise order-1">Fractional Chief Product Officer</p>
             <h1 className="animate-rise order-2 mt-4 max-w-3xl text-4xl leading-[1.05] md:text-5xl lg:text-6xl" style={{ animationDelay: "80ms" }}>
               Product leadership for the moments that <em className="text-primary">decide what's next.</em>
             </h1>
