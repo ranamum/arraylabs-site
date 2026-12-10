@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Header, Footer } from "./App.jsx";
 import enc from "./diagnostic/content.enc.json";
 
@@ -55,6 +55,15 @@ function Scorecard({ c }) {
   const done = answered === c.tests.length;
   const result = done ? c.results.find((r) => total >= r.min && total <= r.max) : null;
   const set = (i, v) => setScores((s) => s.map((x, j) => (j === i ? v : x)));
+  const resultsRef = useRef(null);
+  const revealed = useRef(false);
+  useEffect(() => {
+    if (done && !revealed.current) {
+      revealed.current = true;
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  }, [done]);
+  const booking = result ? `${CALENDLY}?a1=${encodeURIComponent(`Litmus test: ${total}/25, ${result.title.replace(/\.$/, "")}`)}` : CALENDLY;
 
   return (
     <>
@@ -93,31 +102,33 @@ function Scorecard({ c }) {
         </ol>
       </div>
 
-      <div className="mt-12 border-t pt-12" aria-live="polite">
-        <p className="label">{c.partTwo}</p>
-        <div className="mt-6 rounded-lg bg-ink p-8 text-ink-foreground md:p-10">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] opacity-60">{done ? "Your score" : `${answered} of ${c.tests.length} answered`}</p>
-          {done && <p className="mt-2 font-serif text-6xl leading-none md:text-7xl">{total}<span className="text-3xl opacity-50"> / 25</span></p>}
-          {result ? (
-            <>
-              <h2 className="mt-8 text-3xl leading-tight md:text-4xl">{result.title}</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed opacity-80">{result.body}</p>
-              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90">Book a free 30-minute discovery call</a>
-            </>
-          ) : (
-            <p className="mt-6 max-w-2xl opacity-70">Answer all five tests to see your result.</p>
-          )}
+      {result && (
+        <div ref={resultsRef} className="mt-12 scroll-mt-6 border-t pt-12 animate-rise" aria-live="polite">
+          <p className="label">{c.partTwo}</p>
+          <div className="mt-6 rounded-lg bg-ink p-8 text-ink-foreground md:p-10">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] opacity-60">Your score</p>
+            <p className="mt-2 font-serif text-6xl leading-none md:text-7xl">{total}<span className="text-3xl opacity-50"> / 25</span></p>
+            <h2 className="mt-8 text-3xl leading-tight md:text-4xl">{result.title}</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed opacity-80">{result.body}</p>
+          </div>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {c.results.map((r) => (
+              <li key={r.min} className={`rounded-lg border p-6 text-sm leading-relaxed transition ${result === r ? "border-primary" : "opacity-50"}`}>
+                <p className="font-mono text-xs text-foreground">{r.min}–{r.max} points</p>
+                <p className="mt-2 font-semibold text-foreground">{r.title}</p>
+                <p className="mt-2 text-muted-foreground">{r.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 flex flex-col items-start gap-6 rounded-lg border border-primary bg-card p-8 md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl leading-tight md:text-4xl">Want help deciding what to build next?</h2>
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">Book a free 30-minute discovery call. We'll walk through your results and the next steps for your initiative.</p>
+            </div>
+            <a href={booking} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-md bg-primary px-7 py-4 font-medium text-primary-foreground transition hover:opacity-90">Book a free 30-minute discovery call</a>
+          </div>
         </div>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {c.results.map((r) => (
-            <li key={r.min} className={`rounded-lg border p-6 text-sm leading-relaxed transition ${result === r ? "border-primary" : result ? "opacity-50" : ""}`}>
-              <p className="font-mono text-xs text-foreground">{r.min}–{r.max} points</p>
-              <p className="mt-2 font-semibold text-foreground">{r.title}</p>
-              <p className="mt-2 text-muted-foreground">{r.body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      )}
     </>
   );
 }
