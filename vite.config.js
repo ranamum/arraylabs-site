@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         about: resolve(__dirname, "about/index.html"),
+        diagnostic: resolve(__dirname, "diagnostic/index.html"),
       },
     },
   },
