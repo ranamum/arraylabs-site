@@ -7,7 +7,8 @@ const STORE = "arraylabs-diagnostic-email";
 const KEY = "BUILDRIGHT";
 // Google Apps Script web app that appends rows to the "Array Labs – Diagnostic sign-ups" sheet.
 const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbweAiYkB5rFIGmqEGjq523rDnuUSTKZd4XmnENn7wQwtpLjAi49J377z9072_e_Iz-T/exec";
-const ANCHOR_POINTS = [1, 3, 5];
+const DEFAULT_POINTS = [1, 3, 5];
+const pointsFor = (t) => t.points || DEFAULT_POINTS;
 
 const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
@@ -106,7 +107,7 @@ function Gate({ onUnlock }) {
 function Scorecard({ c, email }) {
   const [scores, setScores] = useState(() => c.tests.map(() => null));
   const answered = scores.filter((s) => s !== null).length;
-  const total = scores.reduce((a, s) => a + (s ?? 0), 0);
+  const total = scores.reduce((a, k, i) => a + (k === null ? 0 : pointsFor(c.tests[i])[k]), 0);
   const done = answered === c.tests.length;
   const [submitted, setSubmitted] = useState(false);
   const [nudge, setNudge] = useState(false);
@@ -121,7 +122,7 @@ function Scorecard({ c, email }) {
       document.getElementById(`test-${missing[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (!submitted && email) logLead({ email, source: "Completed", answers: scores.map((v) => ANCHOR_POINTS.indexOf(v)).join(",") });
+    if (!submitted && email) logLead({ email, source: "Completed", answers: scores.join(",") });
     setSubmitted(true);
   }
   useEffect(() => {
@@ -148,9 +149,9 @@ function Scorecard({ c, email }) {
               <p className="mt-3 max-w-3xl leading-relaxed">{t.q}</p>
               <div role="radiogroup" aria-label={t.name} className="mt-6 grid gap-3 md:grid-cols-3">
                 {t.anchors.map((a, k) => {
-                  const on = scores[i] === ANCHOR_POINTS[k];
+                  const on = scores[i] === k;
                   return (
-                    <button key={k} type="button" role="radio" aria-checked={on} onClick={() => set(i, ANCHOR_POINTS[k])}
+                    <button key={k} type="button" role="radio" aria-checked={on} onClick={() => set(i, k)}
                       className={`flex gap-3 rounded-md border p-4 text-left text-sm leading-relaxed transition ${on ? "border-ink bg-ink text-ink-foreground" : "border-foreground/15 text-muted-foreground hover:border-foreground hover:text-foreground"}`}>
                       <span aria-hidden="true" className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${on ? "border-primary" : "border-foreground/30"}`}>
                         {on && <span className="h-2 w-2 rounded-full bg-primary" />}
