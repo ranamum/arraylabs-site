@@ -6,7 +6,7 @@ const BOOKING = "https://calendar.app.google/ffDTLP91j4iDKKV98";
 const STORE = "arraylabs-diagnostic-email";
 const KEY = "BUILDRIGHT";
 // Google Apps Script web app that appends rows to the "Array Labs – Diagnostic sign-ups" sheet.
-const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzARraG_Hvf8-HAnOHS-Zu1sg0bCcmL_z4BNj3KooT2T7MCTfs_ixL1aCr9vOlbpxmx/exec";
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbweAiYkB5rFIGmqEGjq523rDnuUSTKZd4XmnENn7wQwtpLjAi49J377z9072_e_Iz-T/exec";
 const ANCHOR_POINTS = [1, 3, 5];
 
 const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -226,7 +226,7 @@ export default function DiagnosticPage() {
       <Header />
       <section className="mx-auto w-full max-w-6xl flex-1 px-6 pb-24 pt-4 md:pt-10">
         <p className="label">Diagnostic</p>
-        <h1 className="mt-4 max-w-4xl text-4xl leading-[1.05] md:text-6xl">The AI Transformation <em className="text-primary">"What-to-Build"</em> Litmus Test</h1>
+        <h1 className="mt-4 max-w-4xl text-4xl leading-[1.05] md:text-6xl">The AI Transformation <em className="text-primary">"What-to-Build"</em> Diagnostic Test</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">A 5-minute diagnostic by Arraylabs.ai to prevent your team from shipping fast in the wrong direction.</p>
         {content ? <Scorecard c={content} email={email} /> : <Gate onUnlock={(c, e) => { localStorage.setItem(STORE, e); setEmail(e); setContent(c); }} />}
       </section>
