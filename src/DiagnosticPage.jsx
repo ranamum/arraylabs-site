@@ -6,7 +6,7 @@ const BOOKING = "https://calendar.app.google/ffDTLP91j4iDKKV98";
 const STORE = "arraylabs-diagnostic-email";
 const KEY = "BUILDRIGHT";
 // Google Apps Script web app that appends rows to the "Array Labs – Diagnostic sign-ups" sheet.
-const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbweAiYkB5rFIGmqEGjq523rDnuUSTKZd4XmnENn7wQwtpLjAi49J377z9072_e_Iz-T/exec";
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbz8tlZZXGY6B5asb037XCfUSKWQPgEE8UwYumZflnegrFdck_6VuVBKem40E1JlcIfe/exec";
 const DEFAULT_POINTS = [1, 3, 5];
 const pointsFor = (t) => t.points || DEFAULT_POINTS;
 
