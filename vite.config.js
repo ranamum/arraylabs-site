@@ -11,6 +11,7 @@ export default defineConfig({
         about: resolve(__dirname, "about/index.html"),
         diagnostic: resolve(__dirname, "diagnostic/index.html"),
         calendarSync: resolve(__dirname, "calendar-sync/index.html"),
+        book: resolve(__dirname, "book/index.html"),
       },
     },
   },
