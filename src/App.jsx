@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CALENDLY = "https://calendly.com/ranamum/30min";
 const YEAR = new Date().getFullYear();
@@ -78,13 +78,34 @@ export function Logo({ wordmarkClass = "" }) {
   );
 }
 
+function ToolsMenu() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const close = (e) => { if (ref.current && !ref.current.contains(e.target)) ref.current.open = false; };
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, []);
+  return (
+    <details ref={ref} className="relative">
+      <summary className="label cursor-pointer list-none hover:text-foreground [&::-webkit-details-marker]:hidden">Tools ▾</summary>
+      <div className="absolute left-1/2 z-50 mt-3 w-64 -translate-x-1/2 rounded-lg border bg-background p-2 shadow-lg">
+        <a href="/diagnostic/" className="block rounded-md px-3 py-2 text-sm hover:bg-foreground/5">
+          <span className="font-medium">AI What-to-Build Diagnostic</span>
+          <span className="mt-0.5 block text-xs text-muted-foreground">Score your AI initiative in 5 questions</span>
+        </a>
+      </div>
+    </details>
+  );
+}
+
 export function Header() {
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6">
       <a href="/" aria-label="ArrayLabs.ai home" className="text-[#0f1b2d]"><Logo wordmarkClass="hidden sm:inline" /></a>
-      <nav className="flex items-center gap-4 md:gap-6">
-        <a href="/" className="label hover:text-foreground">Home</a>
+      <nav className="flex items-center gap-3 whitespace-nowrap [&_.label]:tracking-[0.02em] sm:gap-4 sm:[&_.label]:tracking-[0.12em] md:gap-6">
+        <a href="/" className="label hidden hover:text-foreground min-[400px]:inline">Home</a>
         <a href="/about/" className="label hover:text-foreground">About</a>
+        <ToolsMenu />
         <a href="https://ranamumtaz.substack.com/" target="_blank" rel="noopener noreferrer" className="label hover:text-foreground">Substack ↗</a>
         <a href="/#contact" className="label hover:text-foreground">Contact →</a>
       </nav>
