@@ -106,7 +106,7 @@ export function Header() {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-6">
       <a href="/" aria-label="ArrayLabs.ai home" className="text-[#0f1b2d]"><Logo wordmarkClass="hidden sm:inline" /></a>
-      <nav className="flex items-center gap-3 whitespace-nowrap [&_.label]:tracking-[0.02em] sm:gap-4 sm:[&_.label]:tracking-[0.12em] md:gap-6">
+      <nav className="flex items-center gap-3 whitespace-nowrap print:hidden [&_.label]:tracking-[0.02em] sm:gap-4 sm:[&_.label]:tracking-[0.12em] md:gap-6">
         <a href="/" className="label hidden hover:text-foreground min-[400px]:inline">Home</a>
         <a href="/about/" className="label hover:text-foreground">About</a>
         <ToolsMenu />
@@ -119,7 +119,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-ink pb-10 text-ink-foreground">
+    <footer className="bg-ink pb-10 text-ink-foreground print:hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-ink-foreground/15 px-6 pt-6 font-mono text-xs">
         <span className="text-ink-foreground"><Logo /></span>
         <span className="flex gap-6 opacity-60">

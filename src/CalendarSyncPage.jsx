@@ -4,6 +4,8 @@ import { BOOKING, checkEmail, suggestEmail, logLead } from "./leads.js";
 import SCRIPT from "./calendar-sync/calendar-sync.gs?raw";
 
 const STORE = "arraylabs-calendar-sync-email";
+// Made by scripts/make-calendar-sync-pdf.mjs from this page; rerun it after editing the guide.
+const PDF = "/downloads/two-calendar-fix.pdf";
 
 // ---------- Diagram ----------
 const H = 300, START = 9, END = 15;
@@ -43,7 +45,7 @@ function Day({ events }) {
 
 function Diagram() {
   return (
-    <figure className="rounded-lg border bg-card p-4 sm:p-6" aria-label="Diagram: a meeting on one calendar appears on the other as a real invite or a linked block">
+    <figure className="break-inside-avoid rounded-lg border bg-card p-4 sm:p-6" aria-label="Diagram: a meeting on one calendar appears on the other as a real invite or a linked block">
       <div className="grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_48px_minmax(0,1fr)]">
         <p className="pb-3 text-sm font-semibold">Personal <span className="block font-mono text-[11px] font-normal text-muted-foreground">you@gmail.com</span></p>
         <span />
@@ -135,7 +137,20 @@ function CopyButton() {
     catch { setLabel("Select and copy"); }
     setTimeout(() => setLabel("Copy script"), 2000);
   }
-  return <button type="button" onClick={copy} className="absolute right-3 top-3 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90">{label}</button>;
+  function download() {
+    const url = URL.createObjectURL(new Blob([SCRIPT], { type: "text/plain;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "calendar-sync.gs" });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return (
+    <div className="absolute right-3 top-3 flex gap-2 print:hidden">
+      <button type="button" onClick={download} className="rounded-md border border-ink-foreground/30 px-4 py-2 text-sm font-medium text-ink-foreground transition hover:border-ink-foreground">Download script</button>
+      <button type="button" onClick={copy} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90">{label}</button>
+    </div>
+  );
 }
 
 const RULES = [
@@ -146,13 +161,13 @@ const RULES = [
 ];
 
 function H2({ id, children }) {
-  return <h2 id={id} className="mt-14 scroll-mt-6 text-3xl leading-tight first:mt-0 md:text-4xl">{children}</h2>;
+  return <h2 id={id} className="mt-14 scroll-mt-6 break-after-avoid text-3xl leading-tight first:mt-0 md:text-4xl print:mt-10">{children}</h2>;
 }
 
 function Guide() {
   return (
     <div className="guide max-w-3xl text-lg leading-relaxed [&_code]:rounded [&_code]:bg-accent [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_li]:mb-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
-      <nav className="mb-4 flex gap-5 overflow-x-auto border-b pb-3 font-mono text-xs uppercase tracking-[0.12em]">
+      <nav className="mb-4 flex gap-5 overflow-x-auto border-b pb-3 print:hidden font-mono text-xs uppercase tracking-[0.12em]">
         {[["why", "Why"], ["share", "Share"], ["allow", "Allow"], ["install", "Install"], ["rules", "Rules"], ["limits", "Limits"]].map(([id, t]) => (
           <a key={id} href={`#${id}`} className="shrink-0 text-muted-foreground hover:text-foreground">{t}</a>
         ))}
@@ -199,17 +214,17 @@ function Guide() {
       <p>To confirm it worked, click the clock icon (<b>Triggers</b>). You should see two entries for <b>sync</b>: one "From calendar" and one "Time-driven". Skip the <b>Deploy</b> button.</p>
       <div className="relative mt-6">
         <CopyButton />
-        <pre className="max-h-[520px] overflow-auto rounded-lg bg-ink p-4 pt-16 font-mono text-[13px] leading-normal text-ink-foreground"><code className="!bg-transparent !p-0 !text-[13px]">{SCRIPT}</code></pre>
+        <pre className="max-h-[520px] overflow-auto rounded-lg bg-ink p-4 pt-16 font-mono text-[13px] leading-normal text-ink-foreground [font-variant-ligatures:none] print:max-h-none print:text-[9.5px] print:leading-[1.35] print:overflow-visible print:whitespace-pre-wrap print:border print:bg-card print:pt-4 print:text-foreground"><code className="!bg-transparent !p-0 !text-[13px] print:!text-[9.5px]">{SCRIPT}</code></pre>
       </div>
 
       <H2 id="rules">What the script does with each event</H2>
       <p>The script sorts every event in the next 60 days into one of four cases. It never emails anyone and never edits a meeting someone else organized.</p>
       <div className="mt-6 border-t text-base">
-        <div className="hidden grid-cols-2 gap-6 border-b py-3 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground md:grid">
+        <div className="hidden grid-cols-2 gap-6 border-b py-3 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground md:grid print:grid">
           <span>Event on one calendar</span><span>What happens on the other</span>
         </div>
         {RULES.map(([a, b], i) => (
-          <div key={i} className="grid gap-1 border-b py-4 md:grid-cols-2 md:gap-6">
+          <div key={i} className="grid break-inside-avoid gap-1 border-b py-4 md:grid-cols-2 md:gap-6 print:grid-cols-2 print:gap-6">
             <p className="!mt-0 font-medium">{a}</p>
             <p className="!mt-0 text-muted-foreground">{b}</p>
           </div>
@@ -261,12 +276,17 @@ export default function CalendarSyncPage() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">Keep a personal Gmail calendar and a Google Workspace calendar in sync. Every real meeting blocks both, and you can join any call from either browser. One free script, about 10 minutes to set up.</p>
             <p className="mt-4 text-sm text-muted-foreground">A practitioner guide by Rana Mumtaz, ArrayLabs</p>
             {!unlocked && <Gate onUnlock={onUnlock} />}
-            {unlocked && <a href="#why" className="mt-8 inline-block rounded-md bg-ink px-6 py-3.5 text-sm font-medium text-ink-foreground transition hover:bg-primary">Read the guide ↓</a>}
+            {unlocked && (
+              <div className="mt-8 flex flex-wrap gap-3 print:hidden">
+                <a href="#why" className="rounded-md bg-ink px-6 py-3.5 text-sm font-medium text-ink-foreground transition hover:bg-primary">Read the guide ↓</a>
+                <a href={PDF} download="ArrayLabs - The two-calendar fix.pdf" className="rounded-md border border-foreground/20 px-6 py-3.5 text-sm font-medium transition hover:border-foreground">Download the guide (PDF)</a>
+              </div>
+            )}
           </div>
           <Diagram />
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-14 grid break-inside-avoid gap-6 md:grid-cols-3 print:mt-10 print:grid-cols-3">
           {STEPS.map(([t, d, c]) => (
             <div key={t} className={`border-t-4 pt-4 ${c}`}>
               <p className="text-lg font-semibold">{t}</p>
@@ -275,7 +295,7 @@ export default function CalendarSyncPage() {
           ))}
         </div>
 
-        <div className="relative mt-16 border-t pt-12">
+        <div className="relative mt-16 border-t pt-12 print:mt-10 print:pt-0">
           <div className={unlocked ? "" : "pointer-events-none max-h-[560px] select-none overflow-hidden blur-[6px]"} aria-hidden={!unlocked} inert={unlocked ? undefined : ""}>
             <Guide />
           </div>
@@ -287,7 +307,7 @@ export default function CalendarSyncPage() {
           )}
         </div>
 
-        <div className="mt-16 flex flex-col items-start gap-6 rounded-lg border border-primary bg-card p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <div className="mt-16 flex break-inside-avoid flex-col items-start gap-6 rounded-lg border border-primary bg-card p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-2xl">
             <h2 className="text-3xl leading-tight md:text-4xl">This is one workflow. Your team has dozens.</h2>
             <p className="mt-3 text-lg leading-relaxed text-muted-foreground">ArrayLabs helps mid-market teams find the repetitive work an agent or a script can own, then builds it with them. Bring one workflow to a 30-minute call and leave with a plan.</p>
