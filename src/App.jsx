@@ -93,6 +93,10 @@ function ToolsMenu() {
           <span className="font-medium">AI What-to-Build Diagnostic</span>
           <span className="mt-0.5 block text-xs text-muted-foreground">Score your AI initiative in 5 questions</span>
         </a>
+        <a href="/calendar-sync/" className="block rounded-md px-3 py-2 text-sm hover:bg-foreground/5">
+          <span className="font-medium">The two-calendar fix</span>
+          <span className="mt-0.5 block text-xs text-muted-foreground">Sync your Gmail and Workspace calendars</span>
+        </a>
       </div>
     </details>
   );
